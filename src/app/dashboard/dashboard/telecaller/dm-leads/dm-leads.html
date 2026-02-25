@@ -1,0 +1,67 @@
+<div class="row g-3">
+
+<!-- Pending -->
+<div class="col-xl-4">
+<div class="card bg-warning text-white summary-card"
+(click)="activeStatus='PENDING'">
+<div class="card-body">
+<h6>Total Pending Leads</h6>
+<h3>{{pendingCount}}</h3>
+</div>
+</div>
+</div>
+
+<!-- Valid -->
+<div class="col-xl-4">
+<div class="card bg-primary text-white summary-card"
+(click)="activeStatus='VALID'">
+<div class="card-body">
+<h6>Total Valid Leads</h6>
+<h3>{{validCount}}</h3>
+</div>
+</div>
+</div>
+
+<!-- Closed -->
+<div class="col-xl-4">
+<div class="card bg-dark text-white summary-card"
+(click)="activeStatus='CLOSED'">
+<div class="card-body">
+<h6>Total Closed Leads</h6>
+<h3>{{closedCount}}</h3>
+</div>
+</div>
+</div>
+
+</div>
+
+
+<div class="card mt-4">
+<div class="card-body p-0">
+
+<div class="table-responsive">
+
+<table class="table table-nowrap mb-0">
+
+<thead class="table-light">
+<tr>
+<th>Name</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr *ngFor="let row of tableData">
+<td>{{row.name}}</td>
+<td>{{row.status}}</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+</div>

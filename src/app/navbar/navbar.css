@@ -1,0 +1,108 @@
+
+/* ===== HEADER BASE ===== */
+.app-header {
+  height: 60px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+/* Header container */
+.main-header-container {
+  width: 100%;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+/* Left section */
+.header-left {
+  gap: 15px;
+}
+
+/* Toggle button */
+.toggle-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+/* Search box */
+.search-wrapper input {
+  width: 280px;
+  transition: all 0.3s ease;
+}
+
+/* Shrink search when collapsed */
+.layout.collapsed .search-wrapper input {
+  width: 220px;
+}
+
+/* Right section */
+.header-right {
+  gap: 15px;
+}
+
+/* Icon button */
+.icon-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+/* Notification dropdown */
+.notification-menu {
+  width: 300px;
+}
+
+/* Avatar */
+.avatar {
+  width: 35px;
+  height: 35px;
+  object-fit: cover;
+}
+/* =====================================================
+   TABLET HEADER
+===================================================== */
+
+/* =====================================================
+   TABLET NAVBAR FIX (600px–1024px)
+===================================================== */
+
+@media (min-width:600px) and (max-width:1024px){
+
+.main-header-container{
+  justify-content:flex-start !important;
+  gap:8px;
+  padding-left:10px;
+}
+
+/* move header slightly right */
+.header-left{
+  margin-left:10px;
+}
+
+/* reduce tab spacing */
+.nav-tabs{
+  display:flex;
+  gap:8px;              /* ✅ smaller gap */
+  flex-wrap:nowrap;
+}
+
+/* each tab compact */
+.nav-tabs .nav-link{
+  padding:6px 10px;
+  font-size:14px;
+  white-space:nowrap;
+}
+
+/* prevent hiding aggregates */
+.nav-tabs{
+  overflow:visible;
+}
+
+}

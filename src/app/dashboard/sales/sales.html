@@ -1,0 +1,567 @@
+<div class="p-4">
+
+  <!-- OMS Title -->
+  <!-- <h5 class="fw-semibold mb-1">OMS</h5> -->
+  <div class="d-flex justify-content-between align-items-center mb-2">
+
+  <h5 class="fw-semibold mb-0">OMS</h5>
+
+  <div class="d-flex gap-2">
+
+  <!-- EDIT BUTTON -->
+  <button class="btn btn-secondary btn-sm"
+          (click)="enableTableEdit()">
+    <i class="bi bi-pencil"></i>
+    Edit
+  </button>
+
+  <!-- UPDATE BUTTON -->
+  <button class="btn btn-warning btn-sm"
+          (click)="openUpdateModal()">
+    Update
+  </button>
+
+  <!-- CREATE BUTTON -->
+  <button class="btn btn-primary btn-sm"
+          (click)="openCreateModal()">
+    Create
+  </button>
+
+</div>
+
+</div>
+  <!-- Breadcrumb -->
+  <div class="mb-3 small">
+    <span class="text-success">OMS</span>
+    <span class="mx-2">→</span>
+    <span class="text-dark">Request for Order</span>
+  </div>
+
+  <!-- Filters -->
+  <div class="filter-card p-3 mb-4">
+
+    <form [formGroup]="filterForm">
+      <div class="row g-3 align-items-center">
+
+        <!-- RFO -->
+        <div class="col-md-3">
+          <input type="text"
+                 class="form-control custom-input"
+                 placeholder="RFO ID"
+                 formControlName="rfoId">
+        </div>
+
+        <!-- Phone -->
+        <div class="col-md-3">
+          <input type="text"
+                 class="form-control custom-input"
+                 placeholder="Phone Number"
+                 formControlName="phoneNumber">
+        </div>
+
+        <!-- DATE RANGE (UPDATED) -->
+       <div class="col-md-4">
+  <div class="input-group">
+    <input #dateRangeInput
+           type="text"
+           class="form-control custom-input"
+           placeholder="Start date   End date" />
+    <span class="input-group-text">
+      <i class="bi bi-calendar"></i>
+    </span>
+  </div>
+</div>
+
+        <!-- Buttons -->
+        <div class="col-md-2 d-flex gap-2 justify-content-end">
+          <button type="button"
+                  class="btn btn-success btn-sm icon-btn"
+                  (click)="search()">
+            <i class="bi bi-search"></i>
+          </button>
+
+          <button type="button"
+                  class="btn btn-danger btn-sm icon-btn"
+                  (click)="clearFilters()">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+
+      </div>
+    </form>
+
+  </div>
+
+  <!-- Table -->
+  <div class="table-card">
+    <table class="table align-middle">
+
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Aggregate</th>
+          <th>Quantity</th>
+          <th>Created On</th>
+          <th>Order Status</th>
+          <th>Phone Number</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+<ng-container *ngFor="let order of filteredOrders; let i = index">
+
+  <!-- NORMAL ROW -->
+  <tr>
+
+    <td>{{ order.orderId }}</td>
+    <td>{{ order.aggregate }}</td>
+    <td>{{ order.quantity }}</td>
+    <td>{{ order.createdOn }}</td>
+    <td>{{ order.status }}</td>
+    <td>{{ order.phoneNumber }}</td>
+
+    <td>
+      <div class="d-flex gap-2">
+
+        <button class="action-btn action-inline-edit"
+                (click)="openRowEdit(order,i)">
+          <i class="bi bi-pencil-square"></i>
+        </button>
+
+        <button class="action-btn action-delete"
+                (click)="deleteOrder(order)">
+          <i class="bi bi-trash"></i>
+        </button>
+
+      </div>
+    </td>
+
+  </tr>
+
+  <!-- ✅ EXPANDED EDITABLE ROW -->
+  <tr *ngIf="expandedRowIndex === i" class="table-warning">
+
+    <!-- Order ID -->
+    <td>
+      <input class="form-control form-control-sm"
+             [(ngModel)]="rowEditData.orderId">
+    </td>
+
+    <!-- Aggregate -->
+    <td>
+      <select class="form-select form-select-sm"
+              [(ngModel)]="rowEditData.aggregate">
+        <option>5MM</option>
+        <option>10MM</option>
+        <option>15MM</option>
+      </select>
+    </td>
+
+    <!-- Quantity -->
+    <td>
+      <select class="form-select form-select-sm"
+              [(ngModel)]="rowEditData.quantity">
+        <option>Tractor</option>
+        <option>6wheel</option>
+      </select>
+    </td>
+
+    <!-- Created On -->
+    <td>
+      <input type="datetime-local"
+             class="form-control form-control-sm"
+             [(ngModel)]="rowEditData.createdOn">
+    </td>
+
+    <!-- Status -->
+    <td>
+      <select class="form-select form-select-sm"
+              [(ngModel)]="rowEditData.status">
+        <option>REQUESTED</option>
+        <option>ASSIGNED</option>
+        <option>CANCELLED</option>
+      </select>
+    </td>
+
+    <!-- Phone -->
+    <td>
+      <input class="form-control form-control-sm"
+             [(ngModel)]="rowEditData.phoneNumber">
+    </td>
+
+    <!-- ACTION ✔ ✖ -->
+    <td class="d-flex gap-2">
+
+      <!-- SAVE -->
+      <button class="action-btn action-assign"
+              (click)="saveRowEdit(i)">
+        <i class="bi bi-check-lg"></i>
+      </button>
+
+      <!-- CANCEL -->
+      <button class="action-btn action-delete"
+              (click)="cancelRowEdit()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+
+    </td>
+
+  </tr>
+
+</ng-container>
+
+</tbody>
+
+    </table>
+    <div *ngIf="isEditMode"
+     class="text-end mt-3">
+
+  <button class="btn btn-success"
+          (click)="submitTableEdit()">
+    Submit Changes
+  </button>
+
+</div>
+    <!-- Assignment Modal -->
+<div class="modal fade" id="assignmentModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Assignment</h5>
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="modal">
+        </button>
+      </div>
+
+      <div class="modal-body">
+
+        <form [formGroup]="assignmentForm">
+
+          <div class="row g-3">
+
+            <div class="col-md-6">
+              <label>Aggregate</label>
+              <input type="text"
+                     class="form-control"
+                     formControlName="aggregate"
+                     readonly>
+            </div>
+
+            <div class="col-md-6">
+              <label>Quantity</label>
+              <input type="text"
+                     class="form-control"
+                     formControlName="quantity"
+                     readonly>
+            </div>
+
+            <div class="col-12">
+              <label>Select Crusher</label>
+              <select class="form-select"
+                      formControlName="crusher">
+                <option value="">Select</option>
+                <option>Crusher A</option>
+                <option>Crusher B</option>
+              </select>
+            </div>
+
+          </div>
+
+        </form>
+
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-success"
+                (click)="submitAssignment()">
+          Submit
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+  </div>
+
+</div>
+<!-- Create Order Modal -->
+<div class="modal fade" id="createModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Create Order</h5>
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="modal">
+        </button>
+      </div>
+
+      <div class="modal-body">
+
+        <form [formGroup]="createForm">
+
+          <div class="row g-3">
+
+            <!-- Order ID -->
+            <div class="col-12">
+              <label>Order ID</label>
+              <input type="text"
+       class="form-control"
+       formControlName="orderId"
+       maxlength="8"
+       oninput="this.value=this.value.slice(0,8)">
+                   <div class="text-danger small"
+ *ngIf="createForm.get('orderId')?.touched &&
+        createForm.get('orderId')?.invalid">
+
+  Order ID required (letters & numbers only)
+
+</div>  
+            </div>
+
+            <!-- Aggregate -->
+            <div class="col-12">
+              <label>Aggregate</label>
+              <select class="form-select"
+                      formControlName="aggregate">
+                <option value="">Select</option>
+                <option>5MM</option>
+                <option>10MM</option>
+                <option>15MM</option>
+              </select>
+              <div class="text-danger small"
+ *ngIf="createForm.get('aggregate')?.touched &&
+        createForm.get('aggregate')?.invalid">
+
+  Select Aggregate
+
+</div>
+            </div>
+
+            <!-- Quantity -->
+            <div class="col-12">
+              <label>Quantity</label>
+              <select class="form-select"
+                      formControlName="quantity">
+                <option value="">Select</option>
+                <option>Tractor</option>
+                <option>6 Wheels</option>
+              </select>
+              <div class="text-danger small"
+ *ngIf="createForm.get('quantity')?.touched &&
+        createForm.get('quantity')?.invalid">
+
+  Select Quantity
+
+</div>
+            </div>
+
+            <!-- Created On -->
+            <div class="col-12">
+              <label>Created On</label>
+              <input type="datetime-local"
+                     class="form-control"
+                     formControlName="createdOn">
+                     <div class="text-danger small"
+ *ngIf="createForm.get('createdOn')?.touched &&
+        createForm.get('createdOn')?.invalid">
+
+  Select Date & Time
+
+</div>
+            </div>
+
+            <!-- Order Status -->
+            <div class="col-12">
+              <label>Order Status</label>
+              <select class="form-select"
+                      formControlName="status">
+                <option>REQUESTED</option>
+                <option>ASSIGNED</option>
+                <option>CANCELLED</option>
+              </select>
+            </div>
+
+            <!-- Phone Number -->
+            <div class="col-12">
+              <label>Phone Number</label>
+              <input type="text"
+       class="form-control"
+       formControlName="phoneNumber"
+       maxlength="10"
+       inputmode="numeric"
+       pattern="[0-9]*"
+       oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)">
+                      <div class="text-danger small"
+ *ngIf="createForm.get('phoneNumber')?.touched &&
+        createForm.get('phoneNumber')?.invalid">
+
+  Enter valid 10 digit phone number
+
+</div>
+            </div>
+           
+
+          </div>
+
+        </form>
+
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-success"
+        [disabled]="createForm.invalid"
+        (click)="createOrder()">
+  Submit
+</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- UPDATE AGGREGATE MODAL -->
+<div class="modal fade"
+     id="updateAggregateModal"
+     tabindex="-1">
+
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Update Aggregate</h5>
+        <button class="btn-close"
+                data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <form [formGroup]="updateAggregateForm">
+
+          <!-- Order ID -->
+          <div class="mb-3">
+            <label>Order ID</label>
+            <input type="text"
+                   class="form-control"
+                   formControlName="orderId"
+                   placeholder="Enter Order ID">
+          </div>
+
+          <!-- Aggregate Dropdown -->
+          <div class="mb-3">
+            <label>Aggregate</label>
+            <select class="form-select"
+                    formControlName="aggregate">
+
+              <option value="">Select Aggregate</option>
+              <option>5MM</option>
+              <option>10MM</option>
+              <option>15MM</option>
+
+            </select>
+          </div>
+
+          <!-- Error Message -->
+          <div *ngIf="orderIdError"
+               class="text-danger small">
+
+            {{ orderIdError }}
+
+          </div>
+
+        </form>
+
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-success"
+                (click)="submitAggregateUpdate()">
+          Submit
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- Edit Order Modal -->
+<div class="modal fade" id="editModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Edit Order</h5>
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="modal">
+        </button>
+      </div>
+
+      <div class="modal-body">
+
+        <form [formGroup]="editForm">
+
+          <div class="row g-3">
+
+            <div class="col-12">
+              <label>Order ID</label>
+              <input type="text"
+                     class="form-control"
+                     formControlName="orderId">
+            </div>
+
+            <div class="col-12">
+              <label>Aggregate</label>
+              <select class="form-select"
+                      formControlName="aggregate">
+                <option>5MM</option>
+                <option>10MM</option>
+                <option>15MM</option>
+              </select>
+            </div>
+
+            <div class="col-12">
+              <label>Quantity</label>
+              <select class="form-select"
+                      formControlName="quantity">
+                <option>Tractor</option>
+                <option>6wheel</option>
+              </select>
+            </div>
+
+            <div class="col-12">
+              <label>Status</label>
+              <select class="form-select"
+                      formControlName="status">
+                <option>REQUESTED</option>
+                <option>ASSIGNED</option>
+                <option>CANCELLED</option>
+              </select>
+            </div>
+
+            <div class="col-12">
+              <label>Phone Number</label>
+              <input type="number"
+                     class="form-control"
+                     formControlName="phoneNumber">
+            </div>
+
+          </div>
+
+        </form>
+
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-success"
+                (click)="updateOrder()">
+          Update
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

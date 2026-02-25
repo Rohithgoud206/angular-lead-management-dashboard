@@ -1,0 +1,16 @@
+.table-responsive{
+overflow-x:auto;
+white-space:nowrap;
+}
+
+.summary-card{
+cursor:pointer;
+transition:0.3s;
+}
+
+.summary-card:hover{
+transform:scale(1.02);
+}
+.app-inner{
+  padding:6px 8px;
+}

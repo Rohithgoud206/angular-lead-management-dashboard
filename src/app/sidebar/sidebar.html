@@ -1,0 +1,65 @@
+<aside class="app-sidebar" [class.collapsed]="collapsed">
+
+
+  <div class="sidebar-header text-center py-3">
+    <img src="assets/images/brand-logos/desktop-dark.png"
+         class="sidebar-logo img-fluid">
+  </div>
+
+
+  <ul class="nav flex-column px-2">
+
+    <li *ngFor="let item of menu" class="mb-2">
+
+      <!-- Simple Menu Item -->
+      <a *ngIf="!item.children"
+         class="nav-link d-flex align-items-center gap-2"
+         [routerLink]="item.route"
+         routerLinkActive="active-link"
+         [routerLinkActiveOptions]="{ exact: true }">
+
+        <i [class]="item.icon"></i>
+        <span class="menu-text">{{ item.label }}</span>
+
+      </a>
+
+      <!-- Menu With Submenu -->
+      <div *ngIf="item.children">
+
+        <a class="nav-link d-flex justify-content-between align-items-center"
+           (click)="!collapsed && toggle(item)"
+           style="cursor:pointer">
+
+          <span class="d-flex align-items-center gap-2">
+            <i [class]="item.icon"></i>
+            <span class="menu-text">{{ item.label }}</span>
+          </span>
+
+          <i class="bi menu-arrow"
+             [ngClass]="item.open ? 'bi-chevron-up' : 'bi-chevron-down'">
+          </i>
+
+        </a>
+
+        <!-- Submenu -->
+        <ul class="nav flex-column ms-4 submenu"
+            [class.open]="item.open">
+
+          <li *ngFor="let child of item.children">
+            <a class="nav-link text-white-50"
+               [routerLink]="child.route"
+               routerLinkActive="active-link">
+
+              <span class="menu-text">{{ child.label }}</span>
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+    </li>
+
+  </ul>
+
+</aside>

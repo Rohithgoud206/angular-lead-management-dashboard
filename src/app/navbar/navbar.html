@@ -1,0 +1,180 @@
+<header class="app-header sticky">
+
+  <div class="main-header-container">
+
+    <!-- ================= LEFT SIDE ================= -->
+    <div class="header-left d-flex align-items-center w-100">
+
+      <!-- Sidebar Toggle -->
+      <button class="toggle-btn me-3" (click)="menuToggle.emit()">
+        <i class="bi bi-list fs-4"></i>
+      </button>
+
+      <!-- ================= CATEGORY TABS ================= -->
+      <!-- ================= CATEGORY TABS ================= -->
+<ul class="nav nav-tabs border-0">
+
+  <!-- Aggregates -->
+  <li class="nav-item">
+    <a
+      class="nav-link d-flex align-items-center"
+      [class.active]="selectedTab === 'aggregates'"
+      (click)="switchCategory('aggregates')">
+
+      <img src="assets/images/icons/aggregates.svg"
+           height="22"
+           class="me-2">
+
+      Aggregates
+    </a>
+  </li>
+
+  <!-- Bricks -->
+  <li class="nav-item">
+    <a
+      class="nav-link d-flex align-items-center"
+      [class.active]="selectedTab === 'bricks'"
+      (click)="switchCategory('bricks')">
+
+      <img src="assets/images/icons/bricks.svg"
+           height="22"
+           class="me-2">
+
+      Bricks
+    </a>
+  </li>
+
+  <!-- Steel -->
+  <li class="nav-item">
+    <a
+      class="nav-link d-flex align-items-center"
+      [class.active]="selectedTab === 'steel'"
+      (click)="switchCategory('steel')">
+
+      <img src="assets/images/icons/steel.svg"
+           height="22"
+           class="me-2">
+
+      Steel
+    </a>
+  </li>
+
+  <!-- Cement -->
+  <li class="nav-item">
+    <a
+      class="nav-link d-flex align-items-center"
+      [class.active]="selectedTab === 'cement'"
+      (click)="switchCategory('cement')">
+
+      <img src="assets/images/icons/cement.svg"
+           height="22"
+           class="me-2">
+
+      Cement
+    </a>
+  </li>
+
+</ul>
+
+    </div>
+
+    <!-- ================= RIGHT SIDE ================= -->
+    <div class="header-right d-flex align-items-center">
+
+      <!-- Notifications -->
+      <div class="dropdown me-3">
+        <button class="icon-btn dropdown-toggle"
+                data-bs-toggle="dropdown">
+          <i class="bi bi-bell fs-5"></i>
+        </button>
+
+        <div class="dropdown-menu dropdown-menu-end p-0 notification-menu">
+
+          <div class="p-3 border-bottom">
+            <strong>Notifications</strong>
+          </div>
+
+          <ul class="list-unstyled mb-0">
+
+            <li class="dropdown-item"
+                *ngFor="let notify of notifications">
+
+              <div class="d-flex align-items-center">
+
+                <div class="me-2">
+                  <img *ngIf="notify.image"
+                       [src]="notify.image"
+                       class="avatar avatar-sm rounded-circle">
+
+                  <i *ngIf="notify.icon"
+                     [class]="notify.icon"></i>
+                </div>
+
+                <div>
+                  <div class="fw-medium">
+                    {{ notify.title }}
+                  </div>
+                  <small class="text-muted">
+                    {{ notify.message }}
+                  </small>
+                  <div class="text-muted small">
+                    {{ notify.time }}
+                  </div>
+                </div>
+
+              </div>
+
+            </li>
+
+          </ul>
+
+        </div>
+      </div>
+
+      <!-- Profile -->
+      <div class="dropdown">
+        <button class="icon-btn dropdown-toggle"
+                data-bs-toggle="dropdown">
+
+          <img [src]="user.image"
+               class="avatar avatar-sm rounded-circle"
+               alt="profile">
+
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end">
+
+          <li class="dropdown-item text-center border-bottom">
+            <div>{{ user.name }}</div>
+            <small class="text-muted">{{ user.role }}</small>
+          </li>
+
+          <li>
+            <a class="dropdown-item d-flex align-items-center gap-2" routerLink="/profile">
+              <i class="bi bi-person"></i>
+              Profile
+            </a>
+          </li>
+
+          <li>
+            <a class="dropdown-item d-flex align-items-center gap-2" routerLink="/settings">
+              <i class="bi bi-gear"></i>
+              Settings
+            </a>
+          </li>
+
+          <li>
+            <a class="dropdown-item d-flex align-items-center gap-2 text-danger" routerLink="/login">
+              <i class="bi bi-box-arrow-right"></i>
+              Logout
+            </a>
+          </li>
+
+        </ul>
+      </div>
+
+    </div>
+
+  </div>
+
+</header>

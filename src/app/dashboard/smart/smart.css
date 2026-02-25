@@ -1,0 +1,404 @@
+/* =====================================================
+   SUMMARY CARDS
+===================================================== */
+
+.summary-card{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px;
+  border-radius:10px;
+  color:#fff;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.summary-card:hover{
+  transform:translateY(-3px);
+}
+
+.summary-card.pending{
+  background:linear-gradient(90deg,#ff7a00,#ff8c1a);
+}
+
+.summary-card.valid{
+  background:linear-gradient(90deg,#4f8df7,#5fa2ff);
+}
+
+.summary-card.closed{
+  background:#4b4f56;
+}
+
+.summary-card h6{
+  margin:0;
+  font-size:14px;
+}
+
+.summary-card h3{
+  margin:0;
+  font-size:28px;
+  font-weight:600;
+}
+
+.arrow{
+  font-size:28px;
+  opacity:.7;
+}
+
+
+/* =====================================================
+   PAGE LAYOUT
+===================================================== */
+
+.app-inner{
+  padding:10px 5px;
+}
+
+
+/* =====================================================
+   FILTER MODAL
+===================================================== */
+
+.modal-content{
+  border-radius:10px;
+}
+
+.modal-header{
+  border-bottom:1px solid #eee;
+}
+
+.modal-footer{
+  border-top:1px solid #eee;
+}
+
+.btn-success{
+  background:#1f8f6b;
+  border:none;
+}
+
+.btn-success:hover{
+  background:#18765a;
+}
+
+.filter-square{
+  max-width:650px;
+  width:95%;
+}
+
+.filter-square .modal-content{
+  border-radius:12px;
+  padding:10px;
+}
+
+.filter-form .col-md-3{
+  flex:0 0 50%;
+  max-width:50%;
+}
+
+.flatpickr-calendar{
+  z-index:2000 !important;
+}
+
+
+/* =====================================================
+   PAGINATION
+===================================================== */
+
+.pagination .page-link{
+  cursor:pointer;
+}
+
+.pagination .active .page-link{
+  background:#198754;
+  border-color:#198754;
+  color:#fff;
+}
+
+
+/* =====================================================
+   FILTER SIDEBAR
+===================================================== */
+
+.filter-sidebar{
+  position:fixed;
+  right:0;
+  top:0;
+  height:100vh;
+  max-width:420px;
+  width:100%;
+}
+
+.filter-sidebar .modal-content{
+  height:100vh;
+  border-radius:0;
+  animation:slideRight .3s ease;
+}
+
+@keyframes slideRight{
+  from{ transform:translateX(100%); }
+  to{ transform:translateX(0); }
+}
+
+
+/* =====================================================
+   TABLE CONTAINER
+===================================================== */
+
+.table-container{
+  position:relative;
+  width:100%;
+  overflow-x:auto;
+  padding-bottom:14px;
+}
+
+.table-wrapper{
+  position:relative;
+}
+
+.table-scroll-x{
+  overflow-x:auto;
+  overflow-y:hidden;
+}
+
+
+/* =====================================================
+   TABLE STRUCTURE
+===================================================== */
+
+.sticky-table{
+  table-layout:fixed;
+  border-collapse:separate;
+  border-spacing:0;
+  min-width:2200px;
+}
+
+/* Header cells */
+.header-cell{
+  min-width:160px;
+  width:160px;
+  background:#f8f9fa;
+  white-space:nowrap;
+}
+
+/* Body cells */
+.body-cell{
+  min-width:160px;
+  width:160px;
+  max-width:160px;
+  white-space:nowrap;
+  background:#fff;
+}
+
+
+/* =====================================================
+   STICKY COLUMNS
+===================================================== */
+
+.sticky-col{
+  position:sticky;
+  background:#fff;
+  z-index:5;
+}
+
+/* Left sticky offsets */
+.col-1{ left:0; }
+.col-2{ left:160px; }
+.col-3{ left:320px; }
+.col-4{ left:480px; }
+
+/* divider shadow */
+.col-4{
+  box-shadow:4px 0 6px rgba(0,0,0,0.2);
+}
+
+/* Right sticky action column */
+.sticky-action{
+  position:sticky;
+  right:0;
+  background:#f8f9fa;
+  z-index:6;
+  min-width:160px;
+  width:160px;
+  box-shadow:-4px 0 6px rgba(0,0,0,0.2);
+}
+
+
+/* =====================================================
+   DRAG SCROLL BAR
+===================================================== */
+
+.mid-scroll-wrapper{
+  position:absolute;
+  bottom:2px;
+  left:640px;     /* 4 sticky columns × 160px */
+  right:160px;
+  height:8px;
+  display:flex;
+  align-items:center;
+}
+
+.mid-scroll-track{
+  width:100%;
+  height:4px;
+  background:#e6e6e6;
+  border-radius:4px;
+  position:relative;
+  user-select:none;
+  cursor:pointer;
+}
+
+.mid-scroll-thumb{
+  position:absolute;
+  left:0;
+  width:60px;
+  height:4px;
+  background:#7a7a7a;
+  border-radius:4px;
+  cursor:pointer;
+  transition:background .2s;
+}
+
+.mid-scroll-thumb:hover{
+  background:#555;
+}
+
+.mid-scroll-track,
+.mid-scroll-thumb{
+  user-select:none;
+  -webkit-user-select:none;
+}
+/* =====================================================
+   TABLET TABLE VIEW (600px - 1024px)
+===================================================== */
+
+@media (min-width:600px) and (max-width:1024px){
+
+/* Reduce table width */
+.sticky-table{
+  min-width:900px;
+}
+
+/* Hide extra columns */
+
+/* Lead Type */
+.sticky-table th:nth-child(5),
+.sticky-table td:nth-child(5){
+  display:none;
+}
+
+/* Lead Status */
+.sticky-table th:nth-child(6),
+.sticky-table td:nth-child(6){
+  display:none;
+}
+
+/* Response */
+.sticky-table th:nth-child(7),
+.sticky-table td:nth-child(7){
+  display:none;
+}
+
+/* Product Category */
+.sticky-table th:nth-child(8),
+.sticky-table td:nth-child(8){
+  display:none;
+}
+
+/* Expected Requirement */
+.sticky-table th:nth-child(9),
+.sticky-table td:nth-child(9){
+  display:none;
+}
+
+/* Order ID */
+.sticky-table th:nth-child(10),
+.sticky-table td:nth-child(10){
+  display:none;
+}
+
+/* GMV */
+.sticky-table th:nth-child(11),
+.sticky-table td:nth-child(11){
+  display:none;
+}
+
+/* Created By */
+.sticky-table th:nth-child(12),
+.sticky-table td:nth-child(12){
+  display:none;
+}
+
+/* Created At */
+.sticky-table th:nth-child(13),
+.sticky-table td:nth-child(13){
+  display:none;
+}
+
+}
+
+/* =====================================================
+   TABLET RESPONSIVE TABLE (600px — 1024px)
+   NORMAL SCROLL TABLE
+===================================================== */
+
+@media (min-width:600px) and (max-width:1024px){
+
+/* ================= REMOVE ALL STICKY BEHAVIOR ================= */
+
+.sticky-col,
+.sticky-action{
+  position:static !important;
+  left:auto !important;
+  right:auto !important;
+  z-index:auto !important;
+  box-shadow:none !important;
+}
+
+/* ================= SHOW ALL COLUMNS ================= */
+
+/* remove any previous column hiding */
+.sticky-table th,
+.sticky-table td{
+  display:table-cell !important;
+}
+
+/* ================= NORMAL TABLE WIDTH ================= */
+
+.sticky-table{
+  min-width:2000px;        /* keep all columns */
+  table-layout:auto;       /* IMPORTANT */
+  border-collapse:collapse;
+}
+
+/* ================= ENABLE HORIZONTAL SCROLL ================= */
+
+.table-container{
+  width:100%;
+  overflow-x:auto;
+  overflow-y:hidden;
+}
+
+.table-scroll-x{
+  width:100%;
+  overflow-x:auto;
+  overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;
+}
+
+/* ================= COLUMN SIZE ================= */
+
+.sticky-table th,
+.sticky-table td{
+  min-width:150px;
+  white-space:nowrap;
+  padding:10px 12px;
+  font-size:14px;
+}
+
+/* ================= REMOVE CUSTOM DRAG BAR ================= */
+
+.mid-scroll-wrapper{
+  display:none;
+}
+
+}

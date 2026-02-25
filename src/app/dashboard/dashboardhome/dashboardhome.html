@@ -1,0 +1,317 @@
+
+  
+    <!-- ===== BREADCRUMB ROW ===== -->
+    <div class="d-flex align-items-center justify-content-between mb-4">
+
+      <div>
+        <div class="fw-semibold">
+  Aggregates <span class="mx-2">→</span> Dashboard
+</div>
+      </div>
+
+      <div class="d-flex gap-2">
+
+        <input type="text"
+               class="form-control"
+               placeholder="Search By Date Range"
+               style="width: 250px;">
+
+        <button class="btn btn-primary">
+          Search
+        </button>
+
+        <button class="btn btn-light">
+          Reset
+        </button>
+
+      </div>
+
+    </div>
+<div class="row g-3 mx-0">
+
+  <!-- LEFT SECTION -->
+  <div class="col-xl-8">
+    <div class="row">
+
+      <!-- Top Summary Cards -->
+      <div class="col" *ngFor="let card of summaryCards">
+        <div class="card custom-card overflow-hidden main-content-card">
+          <div class="card-body">
+            <div class="d-flex align-items-start justify-content-between mb-2">
+              <div>
+                <span class="text-muted d-block mb-1">{{ card.title }}</span>
+                <h4 class="fw-medium mb-0">{{ card.value }}</h4>
+              </div>
+              <div>
+                <span class="avatar avatar-md avatar-rounded" [ngClass]="card.bg">
+                  <i [class]="card.icon"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sales Analysis -->
+      <div class="col-xl-12">
+        <div class="card custom-card">
+          <div class="card-header justify-content-between">
+            <div class="card-title">Sales Analysis</div>
+          </div>
+
+          <div class="card-body">
+
+            <!-- Sales Stats -->
+            <ul class="d-flex flex-wrap list-unstyled gap-5 justify-content-around p-3 border rounded border-dashed">
+              <li *ngFor="let stat of salesStats">
+                <div class="d-flex align-items-start gap-2">
+                  <span class="avatar avatar-lg avatar-rounded" [ngClass]="stat.bg">
+                    <i [class]="stat.icon"></i>
+                  </span>
+                  <div>
+                    <span class="d-block mb-1 text-muted">{{ stat.label }}</span>
+                    <h4 class="fw-medium mb-0">{{ stat.value }}</h4>
+                  </div>
+                </div>
+              </li>
+            </ul>
+
+            <!-- Chart placeholder -->
+            <div class="mt-4 text-center text-muted">
+              Chart will be added here
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RIGHT SECTION -->
+  <div class="col-xl-4">
+    <div class="row">
+
+      <!-- Banner Card -->
+      <div class="col-xl-12">
+        <div class="card custom-card main-dashboard-banner overflow-hidden">
+          <div class="card-body p-4 text-white">
+            <h6>Total Companies Onboard</h6>
+            <p class="fs-1">{{ companies }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Direct Sales -->
+      <div class="col-xl-12 mt-3">
+        <div class="card custom-card overflow-hidden">
+          <div class="card-header">
+            <div class="card-title">DIRECT SALES</div>
+          </div>
+          <div class="card-body p-0">
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item d-flex justify-content-between"
+                  *ngFor="let sale of directSales">
+
+                <div>
+                  <i [class]="sale.icon" class="me-2"></i>
+                  {{ sale.label }}
+                </div>
+
+                <h6 class="mb-0">{{ sale.value }}</h6>
+
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+<!-- ================= ROW 2 ================= -->
+<div class="row g-3 mx-0">
+
+  <!-- Order Summary -->
+  <div class="col-xl-6">
+    <div class="card custom-card">
+      <div class="card-header">
+        <div class="card-title">Order Summary</div>
+      </div>
+      <div class="card-body">
+        <div id="heatmap-basic">
+          <!-- Chart will be added later -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Selling Products -->
+  <div class="col-xl-6">
+    <div class="card custom-card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <div class="card-title">Top Selling Products</div>
+        <button class="btn btn-sm btn-light">Sort By</button>
+      </div>
+
+      <div class="card-body">
+
+        <div class="d-flex flex-wrap gap-2 justify-content-between pb-3">
+          <div class="py-3 px-4 rounded border border-dashed bg-light">
+            <span>Total Sales</span>
+            <p class="fw-medium mb-0">$3.478B</p>
+          </div>
+
+          <div class="py-3 px-4 rounded border border-dashed bg-light">
+            <span>This Year</span>
+            <p class="text-success fw-medium mb-0">4,25,349</p>
+          </div>
+
+          <div class="py-3 px-4 rounded border border-dashed bg-light">
+            <span>Last Year</span>
+            <p class="text-danger fw-medium mb-0">3,41,622</p>
+          </div>
+        </div>
+
+        <div id="sales-statistics">
+          <!-- Chart later -->
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Enlisted Vehicles -->
+  <div class="col-xxl-4 col-xl-6">
+    <div class="card custom-card">
+      <div class="card-header d-flex justify-content-between">
+        <div class="card-title">Enlisted Vehicles</div>
+        <button class="btn btn-light btn-sm">View All</button>
+      </div>
+
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table text-nowrap mb-0">
+            <thead>
+              <tr>
+                <th>Vehicle Type</th>
+                <th>Count</th>
+                <th>Kilometers / Trips</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>12 Wheel</td>
+                <td>24</td>
+                <td>6.00 Km / 2</td>
+              </tr>
+              <tr>
+                <td>10 Wheel</td>
+                <td>92</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <td>6 Wheel</td>
+                <td>91</td>
+                <td>267.00 Km / 21</td>
+              </tr>
+              <tr>
+                <td>Tractor</td>
+                <td>86</td>
+                <td>401.00 Km / 34</td>
+              </tr>
+              <tr class="fw-bold">
+                <td>Total</td>
+                <td>293</td>
+                <td>674.00 Kms</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Revenue -->
+  <div class="col-xxl-3 col-lg-6">
+    <div class="card custom-card">
+      <div class="card-header d-flex justify-content-between">
+        <h6 class="card-title">Revenue</h6>
+        <button class="btn btn-sm btn-light">View All</button>
+      </div>
+      <div class="card-body">
+        <div id="portfolio">
+          <!-- Chart later -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cancelled Orders -->
+  <div class="col-xl-5">
+    <div class="card custom-card">
+      <div class="card-header">
+        <div class="card-title">Cancelled Orders</div>
+      </div>
+
+      <div class="card-body">
+        <div class="d-flex justify-content-between mb-3">
+          <div>Total Cancelled Orders</div>
+          <div class="fw-bold">167</div>
+        </div>
+
+        <table class="table text-nowrap mb-0">
+          <tbody>
+            <tr>
+              <td>Cancelled By Admin</td>
+              <td class="text-end"><span class="badge bg-success">9</span></td>
+            </tr>
+            <tr>
+              <td>Cancelled By Customer</td>
+              <td class="text-end"><span class="badge bg-warning">16</span></td>
+            </tr>
+            <tr>
+              <td>Cancelled By System</td>
+              <td class="text-end"><span class="badge bg-secondary">129</span></td>
+            </tr>
+            <tr>
+              <td>Cancelled By Servcrust</td>
+              <td class="text-end"><span class="badge bg-primary">1</span></td>
+            </tr>
+            <tr>
+              <td>Unpaid</td>
+              <td class="text-end"><span class="badge bg-info">12</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+    </div>
+  </div>
+  <!-- Crusher Locations -->
+  <div class="col-xxl-5 col-xl-12">
+    <div class="card custom-card">
+      <div class="card-header">
+        <div class="card-title">Crusher Locations</div>
+      </div>
+
+      <div class="card-body">
+        <iframe
+          width="100%"
+          height="370"
+          style="border:0"
+          loading="lazy"
+          src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d10844253.141002025!2d79.76378755803337!3d22.97195220029536!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin">
+        </iframe>
+      </div>
+    </div>
+  
+</div>
+</div>
+
+<!-- ================= END ROW 2 ================= -->
+
+
+
+

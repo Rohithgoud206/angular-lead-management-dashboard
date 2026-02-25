@@ -1,0 +1,111 @@
+/* =====================================================
+   MAIN LAYOUT
+===================================================== */
+
+.layout{
+  display:flex;
+  width:100%;
+  min-height:100vh;
+  overflow:hidden;
+}
+
+
+/* =====================================================
+   SIDEBAR HOST ELEMENT  ⭐ IMPORTANT FIX
+===================================================== */
+
+app-sidebar{
+  width:240px;
+  min-width:240px;
+  flex-shrink:0;
+  transition:width .3s ease;
+}
+
+/* collapsed sidebar width */
+.layout.collapsed app-sidebar{
+  width:70px;
+  min-width:70px;
+}
+
+
+/* =====================================================
+   MAIN WRAPPER
+===================================================== */
+
+.main-wrapper{
+  flex:1;
+  width:calc(100% - 240px);
+  transition:width .3s ease;
+}
+
+/* when sidebar collapsed */
+.layout.collapsed .main-wrapper{
+  width:calc(100% - 70px);
+}
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+app-navbar{
+  height:60px;
+  flex-shrink:0;
+}
+
+
+/* =====================================================
+   CONTENT AREA
+===================================================== */
+
+.app-content{
+  flex:1;
+  overflow:auto;
+  padding:8px 10px;
+  margin:0;
+  padding-top:40px; 
+}
+/* =====================================================
+   TABLET LAYOUT (600px — 1024px)
+===================================================== */
+
+@media (min-width:600px) and (max-width:1024px){
+
+.layout{
+  display:flex;
+  width:100%;
+}
+
+/* sidebar behaves like desktop */
+app-sidebar{
+  position:relative;
+  transform:none !important;
+}
+
+/* expanded */
+.main-wrapper{
+  width:calc(100% - 240px);
+}
+
+/* collapsed */
+.layout.collapsed .main-wrapper{
+  width:calc(100% - 70px);
+}
+
+/* remove mobile overlay */
+.overlay{
+  display:none !important;
+}
+
+}
+/* =====================================================
+   TABLET CONTENT OFFSET FIX (600px — 1024px)
+===================================================== */
+
+@media (min-width:600px) and (max-width:1024px){
+
+.app-content{
+  padding-top:40px;   /* ⭐ moves SMART buttons down */
+}
+
+}

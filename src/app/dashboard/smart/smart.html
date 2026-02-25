@@ -1,0 +1,462 @@
+<!-- ================= HEADER + BUTTONS ================= -->
+
+<div *ngIf="viewMode==='dashboard'" class="app-inner">
+
+  <!-- TITLE + BREADCRUMB + BUTTONS -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+      <h4 class="mb-1">SMART</h4>
+      <div class="text-muted">
+        Support → Telecaller → SMART
+      </div>
+    </div>
+
+    <div class="d-flex gap-2 align-items-center">
+
+      <!-- SMART -->
+      <button class="btn"
+        [ngClass]="activeTab==='SMART' ? 'btn-success':'btn-light'"
+        (click)="activeTab='SMART'">
+        SMART
+      </button>
+
+      <!-- DM LEADS -->
+      <button class="btn"
+        [ngClass]="activeTab==='DM' ? 'btn-success':'btn-light'"
+        (click)="activeTab='DM'">
+        DM Leads
+      </button>
+
+      <!-- FILTER BUTTON -->
+      <button
+        class="btn btn-outline-primary"
+        data-bs-toggle="modal"
+        data-bs-target="#filterModal">
+
+        <i class="bi bi-funnel"></i> Filter
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- ================= SUMMARY CARDS ================= -->
+
+  <div class="row g-3">
+
+    <div class="col-xl-4">
+      <div class="summary-card pending"
+           (click)="openLeads('PENDING')">
+        <div>
+          <h6>Total Pending Leads</h6>
+          <h3>{{pendingCount}}</h3>
+        </div>
+        <span class="arrow">›</span>
+      </div>
+    </div>
+
+    <div class="col-xl-4">
+      <div class="summary-card valid"
+           (click)="openLeads('VALID')">
+        <div>
+          <h6>Total Valid Leads</h6>
+          <h3>{{validCount}}</h3>
+        </div>
+        <span class="arrow">›</span>
+      </div>
+    </div>
+
+    <div class="col-xl-4">
+      <div class="summary-card closed"
+           (click)="openLeads('CLOSED')">
+        <div>
+          <h6>Total Closed Leads</h6>
+          <h3>{{closedCount}}</h3>
+        </div>
+        <span class="arrow">›</span>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- ================= MAIN TABLE ================= -->
+
+  <div class="table-card mt-4">
+    <div class="card-body p-0">
+     <div class="table-wrapper">
+      <div class="table-container">
+        <div class="table-scroll-x" #tableScroller>
+
+        <table class="table sticky-table mb-0">
+
+<thead>
+<tr>
+
+<th class="sticky-col col-1 header-cell">Name</th>
+
+<th class="sticky-col col-2 header-cell">
+  Phone Number
+</th>
+
+<th class="sticky-col col-3 header-cell">
+  State
+</th>
+
+<th class="sticky-col col-4 header-cell">
+  District
+</th>
+
+<th class="header-cell">Lead Type</th>
+<th class="header-cell">Lead Status</th>
+<th class="header-cell">Response</th>
+<th class="header-cell">Product Category</th>
+<th class="header-cell">Expected Requirement Day</th>
+<th class="header-cell">con.Order ID</th>
+<th class="header-cell">GMV</th>
+<th class="header-cell">Created By</th>
+<th class="header-cell">Created At</th>
+
+<th class="sticky-action header-cell">
+  Action
+</th>
+
+</tr>
+</thead>
+
+<tbody>
+
+<tr *ngFor="let row of paginatedData">
+
+<td class="sticky-col col-1 body-cell">{{row.name}}</td>
+<td class="sticky-col col-2 body-cell">{{row.phone}}</td>
+<td class="sticky-col col-3 body-cell">{{row.state}}</td>
+<td class="sticky-col col-4 body-cell">{{row.district}}</td>
+
+<td class="body-cell">{{row.type}}</td>
+<td class="body-cell">{{row.status}}</td>
+<td class="body-cell">-</td>
+<td class="body-cell">stoneaggregate</td>
+<td class="body-cell">{{row.createdAt}}</td>
+<td class="body-cell">{{row.orderId || '-'}}</td>
+<td class="body-cell">-</td>
+<td class="body-cell">{{row.createdBy}}</td>
+<td class="body-cell">{{row.createdAt}}</td>
+
+<td class="sticky-action body-cell">👁 ✏</td>
+
+</tr>
+
+</tbody>
+</table>
+        </div>
+        <!-- ===== DRAG SCROLL BAR ===== -->
+
+<div class="mid-scroll-wrapper">
+
+  <div class="mid-scroll-track"
+     #dragTrack
+     (mousedown)="startDrag($event)">
+
+    <div class="mid-scroll-thumb"
+         #dragThumb>
+    </div>
+
+</div>
+
+</div>
+       
+      
+      </div>
+      </div>
+      
+  <!-- ✅ ADD THIS BLOCK -->
+  <div class="table-pagination">
+
+    <div>
+      Showing
+      {{(currentPage-1)*pageSize+1}}
+      to
+      {{Math.min(currentPage*pageSize,totalRecords)}}
+      of
+      {{totalRecords}}
+      entries
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+
+      <select class="form-select form-select-sm"
+        style="width:80px"
+        [(ngModel)]="pageSize"
+        (change)="changePageSize(pageSize)">
+
+        <option *ngFor="let s of pageSizeOptions"
+          [value]="s">
+          {{s}}
+        </option>
+
+      </select>
+
+      <ul class="pagination pagination-sm mb-0">
+
+        <li class="page-item">
+          <button class="page-link"
+            (click)="changePage(1)">First</button>
+        </li>
+
+        <li class="page-item">
+          <button class="page-link"
+            (click)="changePage(currentPage-1)">Previous</button>
+        </li>
+
+        <li class="page-item"
+          *ngFor="let p of [].constructor(totalPages); let i=index"
+          [class.active]="currentPage===i+1">
+
+          <button class="page-link"
+            (click)="changePage(i+1)">
+            {{i+1}}
+          </button>
+
+        </li>
+
+        <li class="page-item">
+          <button class="page-link"
+            (click)="changePage(currentPage+1)">Next</button>
+        </li>
+
+        <li class="page-item">
+          <button class="page-link"
+            (click)="changePage(totalPages)">Last</button>
+        </li>
+
+      </ul>
+
+    </div>
+
+  </div>
+</div>
+  </div>
+</div>
+
+   
+
+
+<!-- ================= FULL TABLE PAGE ================= -->
+
+<div *ngIf="viewMode!=='dashboard'" class="app-inner">
+
+  <button class="btn btn-light mb-3" (click)="back()">
+    ← Back to dashboard
+  </button>
+
+  <h3 class="mb-4">{{viewMode}} Leads</h3>
+
+  <div class="table-card">
+    <div class="card-body p-0">
+
+      <div class="table-scroll-wrapper">
+
+        <table class="table custom-table mb-0">
+
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Phone Number</th>
+              <th>State</th>
+              <th>District</th>
+              <th>Lead Type</th>
+              <th>Lead Status</th>
+              <th>Response</th>
+              <th>Product Category</th>
+              <th>Expected Requirement Day</th>
+              <th>con.Order ID</th>
+              <th>GMV</th>
+              <th>Created By</th>
+              <th>Created At</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let row of paginatedData">
+              <td>{{row.name}}</td>
+<td>{{row.phone}}</td>
+<td>{{row.state}}</td>
+<td>{{row.district}}</td>
+<td>{{row.type}}</td>
+<td>{{row.status}}</td>
+<td>-</td>
+<td>stoneaggregate</td>
+<td>{{row.createdAt}}</td>
+<td>{{row.orderId || '-'}}</td>
+<td>{{row.gmv || '-'}}</td>
+<td>{{row.createdBy}}</td>
+<td>{{row.createdAt}}</td>
+<td>👁 ✏</td>
+            </tr>
+          </tbody>
+
+        </table>
+    </div>
+
+    <div class="table-pagination">
+
+    <div>
+      Showing
+      {{(currentPage-1)*pageSize+1}}
+      to
+      {{Math.min(currentPage*pageSize,totalRecords)}}
+      of
+      {{totalRecords}}
+      entries
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+
+      <select class="form-select form-select-sm"
+        [(ngModel)]="pageSize"
+        (change)="changePageSize(pageSize)">
+        <option *ngFor="let s of pageSizeOptions" [value]="s">
+          {{s}}
+        </option>
+      </select>
+
+      <ul class="pagination pagination-sm mb-0">
+        <li class="page-item">
+          <button class="page-link"
+            (click)="changePage(currentPage-1)">Previous</button>
+        </li>
+
+        <li class="page-item"
+          *ngFor="let p of [].constructor(totalPages); let i=index"
+          [class.active]="currentPage===i+1">
+          <button class="page-link"
+            (click)="changePage(i+1)">
+            {{i+1}}
+          </button>
+        </li>
+
+        <li class="page-item">
+          <button class="page-link"
+            (click)="changePage(currentPage+1)">Next</button>
+        </li>
+      </ul>
+
+    </div>
+
+  </div>
+
+</div>
+
+  </div>
+
+</div>
+
+
+
+
+<!-- ================= FILTER MODAL ================= -->
+
+<div class="modal fade" id="filterModal" tabindex="-1">
+
+<div class="modal-dialog modal-dialog-centered filter-square">
+    <div class="modal-content">
+
+      <!-- HEADER -->
+      <div class="modal-header">
+        <h5 class="modal-title">Filter Leads</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <!-- BODY -->
+      <div class="modal-body">
+
+        <div class="row g-3 filter-form">
+
+          <div class="col-md-3">
+            <input class="form-control"
+              placeholder="Phone"
+              [(ngModel)]="searchForm.phone">
+          </div>
+
+          <div class="col-md-3">
+            <select class="form-select"
+              [(ngModel)]="searchForm.leadType">
+              <option value="">Select Lead Type</option>
+              <option *ngFor="let t of leadTypes">{{t}}</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <select class="form-select"
+              [(ngModel)]="searchForm.product">
+              <option value="">Product Category</option>
+              <option *ngFor="let p of products">{{p}}</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <select class="form-select"
+              [(ngModel)]="searchForm.state">
+              <option value="">State</option>
+              <option *ngFor="let s of states">{{s}}</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <select class="form-select"
+              [(ngModel)]="searchForm.CreatedBy">
+              <option value="">Created By</option>
+              <option *ngFor="let e of CreatedBy">{{e}}</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <select class="form-select"
+              [(ngModel)]="searchForm.dateType">
+              <option>Created Date</option>
+              <option>Expected Requirement</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <select class="form-select"
+              [(ngModel)]="searchForm.leadStatus">
+              <option value="">Lead Status</option>
+              <option *ngFor="let ls of leadStatuses">{{ls}}</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <input
+          id="dateRange"
+           type="text"
+         class="form-control"
+         placeholder="Select Date Range"
+  readonly>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- FOOTER -->
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">
+          Cancel
+        </button>
+
+        <button class="btn btn-success"
+          (click)="search()"
+          data-bs-dismiss="modal">
+          Search
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
